@@ -1,0 +1,126 @@
+/* Vademécum Cámara de Tabaco · página interna /vademecum/ (usa ../styles.css como base de marca) */
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+
+body.vade-page { background: var(--bg-alt); }
+.vade-top { background: #fff; border-bottom: 1px solid var(--line); }
+.vade-top__row { display: flex; align-items: center; gap: 12px; min-height: 64px; }
+.vade-top__logo { height: 34px; width: auto; }
+.vade-top__badge { margin-left: auto; padding: 5px 12px; border-radius: var(--r-pill); background: var(--ink); color: #fff; font-size: 12px; font-weight: 700; white-space: nowrap; }
+.vade__lista { margin: 10px 0 0; }
+.vade__lista select { height: 40px; padding: 0 12px; border-radius: var(--r-pill); border: 1.5px solid var(--line); background: #fff; font-weight: 700; max-width: 100%; }
+
+.vade { padding: 18px 0 64px; min-height: 70vh; }
+.vade__head { padding: 4px 0 14px; }
+.vade__head h1 { font-size: clamp(30px, 7vw, 48px); margin: 6px 0 0; }
+
+.vade__tools {
+  position: sticky; top: var(--vade-top, 0px); z-index: 20;
+  margin: 0 -16px; padding: 10px 16px;
+  background: rgba(244, 247, 246, .94); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+  display: grid; gap: 10px;
+}
+.vade__search { position: relative; margin: 0; }
+.vade__search input {
+  width: 100%; height: 52px; padding: 0 52px 0 48px;
+  border: 1.5px solid var(--line); border-radius: var(--r-pill); background: #fff;
+  font-size: 16px; outline: none; box-shadow: var(--shadow-1);
+  transition: border-color .2s, box-shadow .2s;
+  -webkit-appearance: none; appearance: none;
+}
+.vade__search input::-webkit-search-cancel-button { display: none; }
+.vade__search input::placeholder { color: #8a948f; font-weight: 300; }
+.vade__search input:focus { border-color: var(--teal); box-shadow: 0 0 0 4px rgba(114, 189, 153, .2); }
+.vade__search-icon { position: absolute; left: 17px; top: 50%; transform: translateY(-50%); color: var(--teal-700); pointer-events: none; }
+.vade__clear {
+  position: absolute; right: 6px; top: 50%; transform: translateY(-50%);
+  width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; color: var(--ink-2);
+}
+.vade__clear:hover { background: var(--bg-alt); color: var(--ink); }
+
+.vade__modes { display: flex; gap: 6px; margin: 0; padding: 0; border: 0; min-width: 0; }
+.vade__modes label { flex: 1 1 0; min-width: 0; position: relative; }
+.vade__modes input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+.vade__modes span {
+  display: block; text-align: center; padding: 8px 6px; border-radius: var(--r-pill);
+  background: #fff; border: 1.5px solid var(--line); font-size: 13.5px; font-weight: 500; white-space: nowrap;
+  transition: background .2s var(--ease), border-color .2s, color .2s;
+}
+.vade__modes label:hover span { border-color: var(--green); }
+.vade__modes input:checked + span { background: var(--ink); border-color: var(--ink); color: #fff; font-weight: 700; }
+.vade__modes input:focus-visible + span { outline: 3px solid rgba(59, 180, 156, .45); outline-offset: 2px; }
+
+.vade__note { margin: 6px 0 12px; font-size: 13px; line-height: 1.5; color: var(--ink-2); }
+.vade__src { color: var(--gray); }
+
+.vade__chip { justify-self: start; 
+  display: inline-flex; align-items: center; gap: 8px; max-width: 100%; margin: 0;
+  padding: 6px 6px 6px 14px; border-radius: var(--r-pill); background: var(--green-50); border: 1.5px solid rgba(114, 189, 153, .55);
+}
+.vade__chip-label { font-family: var(--f-sub); font-size: 11.5px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--teal-700); flex: none; }
+.vade__chip b { min-width: 0; overflow-wrap: anywhere; font-weight: 700; font-size: 14px; }
+.vade__chip-x { flex: none; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: #fff; color: var(--ink); }
+.vade__chip-x .i { width: 16px; height: 16px; }
+.vade__chip-x:hover { background: var(--ink); color: #fff; }
+
+.vade__bar { display: flex; align-items: center; justify-content: space-between; gap: 10px 16px; flex-wrap: wrap; margin: 0 0 10px; }
+.vade__count { font-weight: 700; font-size: 14px; }
+.vade__group { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; cursor: pointer; user-select: none; }
+.vade__group input { width: 18px; height: 18px; margin: 0; accent-color: var(--teal-700); cursor: pointer; }
+
+/* Resultados: tabla en escritorio, tarjetas emparejadas en celular. Sin scroll horizontal. */
+.vtable { width: 100%; border-collapse: separate; border-spacing: 0; table-layout: fixed; }
+.vtable td { overflow-wrap: anywhere; }
+.vtable mark { background: rgba(114, 189, 153, .28); color: inherit; border-radius: 3px; padding: 0 1px; }
+.vdrug { text-align: left; color: var(--teal-700); font-weight: 500; text-decoration: underline; text-decoration-color: rgba(59, 180, 156, .4); text-underline-offset: 3px; padding: 0; overflow-wrap: anywhere; }
+.vdrug:hover { text-decoration-color: currentColor; }
+.vdrug--static { color: var(--ink); text-decoration: none; cursor: default; }
+.vnone { color: var(--gray); }
+.vtimes { display: inline-block; min-width: 34px; padding: 2px 8px; border-radius: var(--r-pill); background: var(--ink); color: #fff; font-size: 12.5px; font-weight: 700; text-align: center; }
+
+@media (max-width: 699px) {
+  .vtable thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .vtable, .vtable tbody { display: block; }
+  .vtable tr {
+    display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 10px;
+    background: #fff; border-radius: 14px; padding: 12px 14px; margin-bottom: 8px; box-shadow: var(--shadow-1);
+  }
+  .vtable td { display: block; padding: 0; min-width: 0; }
+  .vtable td::before {
+    content: attr(data-label); display: block; margin-bottom: 1px;
+    font-family: var(--f-sub); font-size: 10.5px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--gray);
+  }
+  .vtable__d, .vtable__p { grid-column: 1; }
+  .vtable__p { font-weight: 700; font-size: 15.5px; }
+  .vtable__d { font-size: 14px; }
+  .vtable__n { grid-column: 2; grid-row: 1 / span 2; align-self: center; }
+  .vtable__n::before { display: none !important; }
+}
+@media (min-width: 700px) {
+  .vade { padding-top: 26px; }
+  .vade__tools { grid-template-columns: minmax(0, 1fr) auto; align-items: center; margin: 0 -20px; padding: 12px 20px; border-radius: 0 0 20px 20px; }
+  .vade__modes span { padding: 10px 16px; }
+  .vade__chip { grid-column: 1 / -1; }
+  .vtable { background: #fff; border-radius: var(--r-card); box-shadow: var(--shadow-card); overflow: hidden; }
+  .vtable th {
+    text-align: left; padding: 12px 18px; background: var(--ink); color: #fff;
+    font-family: var(--f-sub); font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase;
+  }
+  .vtable td { padding: 10px 18px; border-top: 1px solid var(--line); vertical-align: top; }
+  .vtable tbody tr:first-child td { border-top: 0; }
+  .vtable tbody tr:nth-child(even) td { background: #fafcfb; }
+  .vtable tbody tr:hover td { background: var(--green-50); }
+  .vtable__p { font-weight: 700; }
+  .vtable th.vtable__n, .vtable td.vtable__n { width: 96px; text-align: center; }
+}
+
+.vade__state { text-align: center; padding: 36px 16px; background: #fff; border-radius: var(--r-card); box-shadow: var(--shadow-1); }
+.vade__state p { color: var(--ink-2); margin-bottom: 14px; }
+.vade__state .vade__state-title { font-family: var(--f-display); font-size: 24px; color: var(--ink); margin-bottom: 6px; }
+.vade__more { display: flex; margin: 16px auto 0; }
+
+.vskel { display: grid; gap: 8px; }
+.vskel span { height: 58px; border-radius: 14px; background: linear-gradient(90deg, #fff 0%, #eef3f1 50%, #fff 100%); background-size: 200% 100%; animation: vskel 1.2s ease-in-out infinite; }
+@keyframes vskel { from { background-position: 100% 0; } to { background-position: -100% 0; } }
+@media (prefers-reduced-motion: reduce) { .vskel span { animation: none; } }
+

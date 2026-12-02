@@ -1,0 +1,9 @@
+{
+  "name": "red-farmako-vademecum-tools",
+  "private": true,
+  "type": "module",
+  "description": "Herramienta para regenerar data/vademecum.json a partir del PDF de la Cámara de Tabaco",
+  "dependencies": {
+    "pdfjs-dist": "4.10.38"
+  }
+}

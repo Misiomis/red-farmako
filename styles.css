@@ -1248,10 +1248,10 @@ body.is-vade main > :not(#vademecum) { display: none !important; }
 @media (prefers-reduced-motion: reduce) { .vade__switch-track, .vade__switch-track::after { transition: none; } }
 
 .vade__modes { display: flex; gap: 6px; margin: 0; padding: 0; border: 0; min-width: 0; }
-.vade__modes label { flex: 1 1 0; min-width: 0; position: relative; }
+.vade__modes label { flex: 1 1 auto; min-width: max-content; position: relative; }
 .vade__modes input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
 .vade__modes span {
-  display: block; text-align: center; padding: 8px 6px; border-radius: var(--r-pill);
+  display: block; text-align: center; padding: 8px 10px; border-radius: var(--r-pill);
   background: #fff; border: 1.5px solid var(--line); font-size: 13.5px; font-weight: 500; white-space: nowrap;
   transition: background .2s var(--ease), border-color .2s, color .2s;
 }
@@ -1318,15 +1318,15 @@ body.is-vade main > :not(#vademecum) { display: none !important; }
   .vade { padding-top: 26px; }
   .vade__os-opts { display: inline-grid; grid-template-columns: repeat(2, minmax(190px, auto)); }
   .vade__os-opt > span { padding: 8px 22px; font-size: 16px; }
-  .vade__tools { margin: 0 -20px; padding: 12px 20px; border-radius: 0 0 20px 20px; }
-  .vade__opts .vade__modes { flex: 0 1 auto; }
+  .vade__tools { margin: 0 -16px; padding: 12px 16px; border-radius: 0 0 20px 20px; }
+  .vade__opts .vade__modes { flex: 0 0 auto; }
   .vade__modes span { padding: 10px 16px; }
   .vtable { background: #fff; border-radius: var(--r-card); box-shadow: var(--shadow-card); overflow: hidden; }
   .vtable th {
-    text-align: left; padding: 12px 18px; background: var(--ink); color: #fff;
+    text-align: left; padding: 12px 14px; background: var(--ink); color: #fff; overflow-wrap: anywhere;
     font-family: var(--f-sub); font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase;
   }
-  .vtable td { padding: 10px 18px; border-top: 1px solid var(--line); vertical-align: top; }
+  .vtable td { padding: 10px 14px; border-top: 1px solid var(--line); vertical-align: top; }
   .vtable tbody tr:first-child td { border-top: 0; }
   .vtable tbody tr:nth-child(even) td { background: #fafcfb; }
   .vtable tbody tr:hover td { background: var(--green-50); }

@@ -64,8 +64,8 @@
 
   /* ---------------- Normalización y búsqueda ---------------- */
 
-  // "+" , ";" y espacios separan palabras. Sin tildes ni mayúsculas.
-  const SEP = /[\s+,;]+/;
+  // "+", ",", ";", "/" y espacios separan palabras. Sin tildes ni mayúsculas.
+  const SEP = /[\s+,;/]+/;
   const words = s => norm(s).split(SEP).map(w => w.replace(/\.+$/, '')).filter(Boolean);
   const key = ws => [...ws].sort().join(' ');
 

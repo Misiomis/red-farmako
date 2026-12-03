@@ -41,6 +41,21 @@ Formato esperado del PDF: hojas apaisadas con dos bloques "Droga | Producto | Pr
 Se lee el bloque izquierdo completo y después el derecho; si un nombre ocupa dos
 líneas se une dentro de su celda. Si la Cámara cambia el diseño del PDF, hay que ajustar el script.
 
+## Cuando llega un vademécum nuevo de APTM (PDF "Normas APTM - Vademecum")
+
+```bash
+node extraer-aptm.mjs "C:\ruta\al\Normas APTM - Vademecum.pdf"
+```
+
+Reemplaza `data/vademecum-aptm.json`. Cómo se arma cada fila:
+- Droga = celda "Monodrogas"; Producto = cada celda de "Marcas Comerciales".
+  Si una celda tiene varias marcas apiladas sin borde entre ellas, sale una fila por línea.
+- Marcas al principio de una hoja sin monodroga: siguen la monodroga de la hoja anterior.
+- "Prescriptos Por Especialistas", "Ver Antibióticos", etc.: Droga = acción terapéutica.
+- APTM no informa presentación (queda vacía).
+El script lista en "Revisar" las continuaciones y las celdas apiladas para controlarlas.
+Publicar igual que arriba, con `git add data/vademecum-aptm.json`.
+
 ## Sumar otra obra social
 
 1. Generá su JSON con el formato de arriba en `data/vademecum-<id>.json`.

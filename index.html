@@ -68,6 +68,7 @@
     <nav class="side-menu__nav" aria-label="Navegación">
       <a href="#inicio" data-close-menu><svg class="i" viewBox="0 0 24 24"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg>Inicio</a>
       <a href="#ofertas" data-close-menu><svg class="i" viewBox="0 0 24 24"><path d="M20 12l-8 8-9-9V3h8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg>Catálogo de Ofertas</a>
+      <a href="#vademecum" data-close-menu data-nav-vade><svg class="i" viewBox="0 0 24 24"><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H6.5A1.5 1.5 0 0 0 5 19.5z"/><path d="M5 19.5A1.5 1.5 0 0 0 6.5 21H19v-3"/><path d="M12 7v6M9 10h6"/></svg>Vademécum</a>
       <a href="#sucursales" data-close-menu><svg class="i" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>Nuestras 3 Sucursales</a>
       <a href="#" data-open-cart data-close-menu><svg class="i" viewBox="0 0 24 24"><path d="M5 7h14l-1.5 10.5a2 2 0 0 1-2 1.5h-7a2 2 0 0 1-2-1.5z"/><path d="M9 7V6a3 3 0 0 1 6 0v1"/></svg>Mi pedido</a>
       <a href="#" data-open-account data-close-menu><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Mi cuenta</a>
@@ -77,6 +78,57 @@
   </aside>
 
   <main>
+    <!-- ============ VADEMÉCUM POR OBRA SOCIAL (#vademecum) ============
+         Vista propia: mientras está abierta se oculta el resto de <main>.
+         Datos en data/vademecum-*.json (uno por obra social). Lógica: vademecum.js -->
+    <section class="vade" id="vademecum" aria-labelledby="vadeTitle" hidden>
+      <div class="container">
+        <header class="vade__head">
+          <a href="#ofertas" class="vade__back"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>Volver al catálogo</a>
+          <span class="eyebrow">Consulta por obra social</span>
+          <h1 id="vadeTitle">Vademécum <em>Cámara de Tabaco</em></h1>
+          <fieldset class="vade__os" id="vadeOS">
+            <legend>Obra social</legend>
+            <div class="vade__os-opts" id="vadeOSOpts"></div>
+          </fieldset>
+        </header>
+
+        <div class="vade__tools" id="vadeTools">
+          <form class="vade__search" role="search" id="vadeForm" onsubmit="return false">
+            <svg class="i vade__search-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+            <input id="vadeInput" type="search" enterkeyhint="search" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"
+              placeholder="Buscar por droga, producto o ambos…" aria-label="Buscar en el vademécum por droga, producto o ambos" aria-controls="vadeResults" aria-describedby="vadeNote" />
+            <button type="button" class="vade__clear" id="vadeClear" aria-label="Borrar búsqueda" hidden><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+          </form>
+          <div class="vade__opts">
+            <fieldset class="vade__modes">
+              <legend class="sr-only">Buscar en</legend>
+              <label><input type="radio" name="vadeMode" value="todos" checked /><span>Todos</span></label>
+              <label><input type="radio" name="vadeMode" value="droga" /><span>Solo droga</span></label>
+              <label><input type="radio" name="vadeMode" value="producto" /><span>Solo producto</span></label>
+            </fieldset>
+            <label class="vade__switch">
+              <input type="checkbox" role="switch" id="vadePres" aria-controls="vadeResults" />
+              <span class="vade__switch-track" aria-hidden="true"></span>
+              <span>Mostrar presentación</span>
+            </label>
+          </div>
+          <div class="vade__chip" id="vadeChip" hidden></div>
+        </div>
+
+        <p class="vade__note" id="vadeNote">Listado de referencia de drogas y productos. Que un producto figure aquí no implica stock, precio ni cobertura.</p>
+
+        <div class="vade__bar">
+          <p class="vade__count" id="vadeCount" role="status" aria-live="polite">Cargando vademécum…</p>
+          <label class="vade__group"><input type="checkbox" id="vadeGroup" /><span>Agrupar repetidos</span></label>
+        </div>
+
+        <div class="vade__results" id="vadeResults"></div>
+        <div class="vade__state" id="vadeState" hidden></div>
+        <button type="button" class="btn btn--ghost vade__more" id="vadeMore" hidden>Ver más</button>
+      </div>
+    </section>
+
     <!-- ============ B. CATEGORÍAS (STORIES) ============ -->
     <nav class="stories" aria-label="Categorías">
       <div class="container">
@@ -346,5 +398,6 @@
 
   <script src="core.js"></script>
   <script src="app.js"></script>
+  <script src="vademecum.js"></script>
 </body>
 </html>

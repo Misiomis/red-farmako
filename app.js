@@ -152,6 +152,9 @@ const state = {
 if (state.branch && !branchById(state.branch)) state.branch = null;
 
 /** Cambia la sucursal activa (null = todas) y sincroniza pestañas, catálogo y carrito. */
+/** Si el vademécum (#vademecum) está abierto, vuelve a la tienda antes de ir a una sección. */
+function leaveVademecum() { if (window.RFVademecum?.isOpen()) window.RFVademecum.leave('#ofertas'); }
+
 function setBranch(id, { silent = true, scroll = false } = {}) {
   state.branch = branchById(id) ? id : null;
   store.set(STORAGE.branch, state.branch);
@@ -164,7 +167,7 @@ function setBranch(id, { silent = true, scroll = false } = {}) {
   updateCheckoutLabel();
   renderCart();
   if (!silent) toast(state.branch ? `Viendo ${branchById(state.branch).name}` : 'Viendo todas las sucursales');
-  if (scroll) $('#ofertas').scrollIntoView({ behavior: 'smooth' });
+  if (scroll) { leaveVademecum(); $('#ofertas').scrollIntoView({ behavior: 'smooth' }); }
 }
 
 /* ---------------- Top bar (loop continuo) ---------------- */
@@ -389,7 +392,7 @@ function applyFilter(cat, scroll) {
   $$('#filters button').forEach(b => b.setAttribute('aria-selected', b.dataset.filter === cat));
   $$('.story').forEach(s => s.classList.toggle('is-active', s.dataset.cat === cat));
   renderProducts();
-  if (scroll) $('#ofertas').scrollIntoView({ behavior: 'smooth' });
+  if (scroll) { leaveVademecum(); $('#ofertas').scrollIntoView({ behavior: 'smooth' }); }
 }
 
 function catalogList() {
@@ -489,6 +492,7 @@ $('#products').addEventListener('click', e => {
     if (!el) return;
     if (el.dataset.q) { input.value = el.dataset.q; render(); input.focus(); return; }
     box.hidden = true;
+    leaveVademecum();
     if (el.dataset.cat) { applyFilter(el.dataset.cat, true); return; }
     if (el.dataset.pid) {
       const p = productById(el.dataset.pid);
